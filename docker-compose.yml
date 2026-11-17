@@ -1,9 +1,6 @@
 services:
   open-meteo:
-    image: 
-drmrbrewer/open-meteo
-:
-v27
+    image: drmrbrewer/open-meteo:v27
     restart: unless-stopped
     environment:
       TZ: Asia/Shanghai
