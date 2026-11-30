@@ -45,7 +45,6 @@ docker run -d --name open-meteo --restart unless-stopped -e TZ=Asia/Shanghai drm
 - 上游：https://open-meteo.com/
 - 镜像：https://hub.docker.com/r/drmrbrewer/open-meteo
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
