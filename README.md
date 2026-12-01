@@ -4,7 +4,7 @@ Open-Meteo  是面向 TerraMaster TOS 的应用说明与部署文档。
 
 ## 应用简介
 
-Open-Meteo 是一个可在自有 NAS 上运行的容器应用。
+Open-Meteo 是可自托管的天气预报 API，提供 forecast、historical、marine、air-quality、geocoding、elevation 等路由。镜像内置 `serve` 命令，TOS 部署映射到 10086 端口。
 
 - 上游项目：https://open-meteo.com/
 - Docker 镜像：drmrbrewer/open-meteo:v27
@@ -22,14 +22,14 @@ Open-Meteo 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name open-meteo --restart unless-stopped -e TZ=Asia/Shanghai drmrbrewer/open-meteo:v27
+docker run -d --name open-meteo --restart unless-stopped -e TZ=Asia/Shanghai -p 10086:8080 -v open_meteo_data:/root/data drmrbrewer/open-meteo:v27 /root/openmeteo-api serve --hostname 0.0.0.0 --port 8080
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+HTTP API 通过 `http://<NAS-IP>:10086` 提供服务；数据卷 `open_meteo_data:/root/data` 用于保存天气数据库，升级时保留数据。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- 启动命令为 `serve --hostname 0.0.0.0 --port 8080`，参数以镜像内置 CLI 为准。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
