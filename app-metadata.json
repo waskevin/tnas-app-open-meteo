@@ -8,5 +8,5 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "Open-Meteo container application prepared for TerraMaster TOS"
+  "description": "Open-Meteo is a self-hosted weather forecast API serving forecast, historical, marine, air-quality, geocoding, elevation and related routes; its weather data is persisted in /root/data."
 }
